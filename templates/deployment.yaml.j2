@@ -1,0 +1,23 @@
+# Deployment template: Ansible fills in track, version and replicas for each run
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-{{ track }}          # becomes demo-stable or demo-canary
+spec:
+  replicas: {{ replicas }}        # number of pods; this controls the traffic split
+  selector:
+    matchLabels:
+      app: demo
+      track: {{ track }}          # each Deployment manages only its own pods
+  template:
+    metadata:
+      labels:
+        app: demo                 # shared label: the Service selects on this
+        track: {{ track }}        # distinguishes stable pods from canary pods
+    spec:
+      containers:
+        - name: app
+          image: canary-app:{{ version }}   # v1 for stable, v2 for canary
+          imagePullPolicy: Never            # use the image loaded into minikube, don't pull
+          ports:
+            - containerPort: 8080
