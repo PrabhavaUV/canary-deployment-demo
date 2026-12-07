@@ -3,6 +3,7 @@
   connection: local
   gather_facts: false
   vars:
+    dockerhub_user: prabhavauv
     k8s_namespace: default  # namespace for all resources
     stable_replicas: 9      # defaults, can be overridden with -e on the command line
     canary_replicas: 1
@@ -32,4 +33,3 @@
         track: canary
         version: v2
         replicas: "{{ canary_replicas }}"
-        dockerhub_user: prabhavauv
