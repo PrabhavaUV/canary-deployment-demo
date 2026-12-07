@@ -32,3 +32,4 @@
         track: canary
         version: v2
         replicas: "{{ canary_replicas }}"
+        dockerhub_user: prabhavauv

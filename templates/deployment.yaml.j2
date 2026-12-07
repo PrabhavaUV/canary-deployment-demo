@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: canary-app:{{ version }}   # v1 for stable, v2 for canary
-          imagePullPolicy: Never            # use the image loaded into minikube, don't pull
+          image: {{ dockerhub_user }}/canary-app:{{ version }}   # v1 for stable, v2 for canary
+          imagePullPolicy: IfNotPresent            # use the image loaded into minikube, don't pull
           ports:
             - containerPort: 8080
