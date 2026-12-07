@@ -7,7 +7,7 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
         self.end_headers()
-        self.wfile.write(f"Hello from {VERSION}\n".encode())
+        self.wfile.write(f"Hello from {VERSION} (new release)\n".encode())
     def log_message(self, *a):
         pass
 
